@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CareerAI | Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1600') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            color: #f1f5f9;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.7);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            padding: 0.4rem 1rem;
+            border-radius: 0.5rem;
+            color: #f87171;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: white;
+            margin: 0.5rem;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #38bdf8;
+            padding: 0.75rem 1.9rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: #38bdf8;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+
+        .btn-outline:hover {
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .hero {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #38bdf8, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 2rem 0 1.5rem;
+            border-left: 4px solid #38bdf8;
+            padding-left: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .career-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .career-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .career-card h3 {
+            font-size: 1.3rem;
+            color: #38bdf8;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 1rem;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            border: 1px solid #38bdf8;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 0.5rem;
+            color: white;
+        }
+
+        .switch-mode {
+            text-align: center;
+            margin-top: 1rem;
+            color: #38bdf8;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; text-align: center; }
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="navbar">
+            <div class="logo">CareerAI</div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="engineering.html" class="nav-link">Engineering</a>
+                <a href="non-engineering.html" class="nav-link">Professionals</a>
+                <a href="ai-suggestion.html" class="nav-link">AI Advisor</a>
+            </div>
+            <div class="user-info" id="userInfo">
+                <span class="user-name" id="userNameDisplay"></span>
+                <button class="logout-btn" id="logoutBtn" style="display: none;" onclick="logout()">Exit</button>
+                <button class="btn-primary" id="loginBtn" style="padding: 0.4rem 1rem; font-size: 0.9rem;" onclick="showLoginModal()">Sign In</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="hero">
+                <h1>Navigate Your Future</h1>
+                <p>Intelligent career guidance powered by advanced matching algorithms. Discover your ideal path across 30+ professional domains.</p>
+                <div>
+                    <button class="btn-primary" onclick="location.href='ai-suggestion.html'">Start AI Assessment</button>
+                    <button class="btn-outline" onclick="location.href='engineering.html'">Explore Careers</button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-number">30+</div><div>Career Paths</div></div>
+                <div class="stat-card"><div class="stat-number">500+</div><div>Job Roles</div></div>
+                <div class="stat-card"><div class="stat-number">95%</div><div>Match Accuracy</div></div>
+                <div class="stat-card"><div class="stat-number">10K+</div><div>Users Guided</div></div>
+            </div>
+
+            <div class="section-title">Featured Departments</div>
+            <div class="career-grid">
+                <div class="career-card" onclick="location.href='engineering.html'"><h3>Engineering & Technology</h3><p>AI, Software, Robotics, Civil, Mechanical, Electrical</p></div>
+                <div class="career-card" onclick="location.href='non-engineering.html'"><h3>Business & Finance</h3><p>Investment Banking, Consulting, Marketing, HR</p></div>
+                <div class="career-card" onclick="location.href='non-engineering.html'"><h3>Healthcare & Life Sciences</h3><p>Medicine, Biotechnology, Public Health, Psychology</p></div>
+                <div class="career-card" onclick="location.href='non-engineering.html'"><h3>Creative & Design</h3><p>UX/UI, Product Design, Digital Media, Architecture</p></div>
+                <div class="career-card" onclick="location.href='non-engineering.html'"><h3>Law & Public Policy</h3><p>Corporate Law, Policy Analysis, Compliance</p></div>
+                <div class="career-card" onclick="location.href='engineering.html'"><h3>Data & Analytics</h3><p>Data Science, Analytics, Business Intelligence</p></div>
+            </div>
+
+            <div class="footer">CareerAI — Intelligent Career Guidance Platform | Your data is securely stored</div>
+        </div>
+
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <h2 id="modalTitle">Sign In</h2>
+                <input type="text" id="loginUsername" placeholder="Username">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <button class="btn-primary" onclick="handleAuth()">Continue</button>
+                <div class="switch-mode" onclick="toggleAuthMode()">Create Account</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let authMode = 'login';
+        let currentUser = null;
+
+        function initApp() {
+            const savedUser = localStorage.getItem('careerai_current_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUIForUser();
+            }
+        }
+
+        function updateUIForUser() {
+            if (currentUser) {
+                document.getElementById('userNameDisplay').textContent = `Welcome, ${currentUser.username}`;
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('userNameDisplay').textContent = '';
+                document.getElementById('loginBtn').style.display = 'inline-block';
+                document.getElementById('logoutBtn').style.display = 'none';
+            }
+        }
+
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'register' : 'login';
+            document.getElementById('modalTitle').textContent = authMode === 'login' ? 'Sign In' : 'Create Account';
+        }
+
+        function handleAuth() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            if (!username || !password) {
+                alert('Please enter username and password');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('careerai_users') || '{}');
+
+            if (authMode === 'register') {
+                if (users[username]) {
+                    alert('Username already exists!');
+                    return;
+                }
+                users[username] = { password, results: [] };
+                localStorage.setItem('careerai_users', JSON.stringify(users));
+                currentUser = { username, results: [] };
+                localStorage.setItem('careerai_current_user', JSON.stringify(currentUser));
+                alert('Account created successfully!');
+            } else {
+                if (!users[username] || users[username].password !== password) {
+                    alert('Invalid username or password!');
+                    return;
+                }
+                currentUser = { username, results: users[username].results || [] };
+                localStorage.setItem('careerai_current_user', JSON.stringify(currentUser));
+                alert('Signed in successfully!');
+            }
+            closeModal();
+            updateUIForUser();
+        }
+
+        function logout() {
+            localStorage.removeItem('careerai_current_user');
+            currentUser = null;
+            updateUIForUser();
+            alert('Signed out successfully');
+        }
+
+        window.onclick = function(e) {
+            if (e.target === document.getElementById('loginModal')) closeModal();
+        };
+
+        initApp();
+    </script>
+</body>
+</html>

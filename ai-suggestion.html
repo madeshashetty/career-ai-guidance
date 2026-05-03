@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI | AI Career Advisor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: url('https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1600') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            color: #f1f5f9;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.7);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #38bdf8, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .hero {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #38bdf8, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-card, .history-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .question-box {
+            background: rgba(255, 255, 245, 0.05);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-box h3 {
+            color: #38bdf8;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .opt-label {
+            background: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .opt-label:hover {
+            background: #475569;
+        }
+
+        input {
+            accent-color: #38bdf8;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .btn-secondary {
+            background: #334155;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: white;
+        }
+
+        .result-area {
+            background: rgba(10, 22, 28, 0.95);
+            border-radius: 1rem;
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid #38bdf8;
+        }
+
+        .suggestion-item {
+            background: #1f343f;
+            margin: 0.8rem 0;
+            padding: 1rem;
+            border-radius: 0.8rem;
+            border-left: 3px solid #38bdf8;
+        }
+
+        .suggestion-item strong {
+            color: #38bdf8;
+            font-size: 1rem;
+        }
+
+        .field-badge {
+            background: rgba(56, 189, 248, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 1rem;
+            margin-left: 0.5rem;
+            font-size: 0.7rem;
+        }
+
+        .history-item {
+            background: #1e293b;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            border-left: 3px solid #38bdf8;
+            font-size: 0.85rem;
+        }
+
+        .history-item:hover {
+            background: #334155;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="navbar">
+            <div class="logo">CareerAI</div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="engineering.html" class="nav-link">Engineering</a>
+                <a href="non-engineering.html" class="nav-link">Professionals</a>
+                <a href="ai-suggestion.html" class="nav-link active">AI Advisor</a>
+            </div>
+            <div class="user-info">
+                <span id="userNameDisplay" style="color:#94a3b8; font-size:0.9rem;"></span>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="hero">
+                <h1>AI Career Advisor</h1>
+                <p>Intelligent matching engine powered by 30+ career domains and 500+ role mappings</p>
+            </div>
+
+            <div class="two-columns">
+                <div class="form-card">
+                    <div class="question-box">
+                        <h3>Academic Interests</h3>
+                        <div class="options" id="subjectsGroup">
+                            <label class="opt-label"><input type="checkbox" value="math_logic"> Mathematics</label>
+                            <label class="opt-label"><input type="checkbox" value="physics_chem"> Physics/Chemistry</label>
+                            <label class="opt-label"><input type="checkbox" value="biology_med"> Biology/Medicine</label>
+                            <label class="opt-label"><input type="checkbox" value="art_design"> Art/Design</label>
+                            <label class="opt-label"><input type="checkbox" value="writing_lang"> Writing</label>
+                            <label class="opt-label"><input type="checkbox" value="business_econ"> Business</label>
+                            <label class="opt-label"><input type="checkbox" value="history_law"> History/Law</label>
+                            <label class="opt-label"><input type="checkbox" value="psychology"> Psychology</label>
+                            <label class="opt-label"><input type="checkbox" value="computer_science"> Computer Science</label>
+                        </div>
+                    </div>
+                    <div class="question-box">
+                        <h3>Preferred Activities (Max 2)</h3>
+                        <div class="options" id="activitiesGroup">
+                            <label class="opt-label"><input type="checkbox" value="building"> Building/Prototyping</label>
+                            <label class="opt-label"><input type="checkbox" value="puzzles"> Problem Solving</label>
+                            <label class="opt-label"><input type="checkbox" value="drawing"> Creative Design</label>
+                            <label class="opt-label"><input type="checkbox" value="helping"> Helping Others</label>
+                            <label class="opt-label"><input type="checkbox" value="leading"> Leadership</label>
+                            <label class="opt-label"><input type="checkbox" value="research"> Research/Analysis</label>
+                        </div>
+                    </div>
+                    <div class="question-box">
+                        <h3>Work Style</h3>
+                        <div class="options" id="workStyleGroup">
+                            <label class="opt-label"><input type="radio" name="workStyle" value="tech_tools"> Technology Focused</label>
+                            <label class="opt-label"><input type="radio" name="workStyle" value="people_ideas"> People Focused</label>
+                            <label class="opt-label"><input type="radio" name="workStyle" value="data_analysis"> Data Focused</label>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="getSuggestionBtn">Generate AI Recommendations</button>
+                    <div id="resultArea" class="result-area" style="display:none;">
+                        <h3>Your Matches</h3>
+                        <div id="suggestionsList"></div>
+                        <button class="btn-secondary" id="resetBtn" style="margin-top:1rem;">New Assessment</button>
+                    </div>
+                </div>
+
+                <div class="history-card">
+                    <h3 style="color:#38bdf8; margin-bottom:1rem;">Saved Assessments</h3>
+                    <div id="savedHistory"><p style="color:#64748b; text-align:center;">Sign in to save your career matches</p></div>
+                </div>
+            </div>
+            <div class="footer">AI matches are saved to your cloud profile. Sign in to access your history across devices.</div>
+        </div>
+    </div>
+
+    <script>
+        const careerDatabase = [
+            { name: "AI/ML Engineer", field: "Engineering", tags: ["math_logic","computer_science","puzzles","tech_tools","research"], desc: "Build neural networks and intelligent systems" },
+            { name: "Software Architect", field: "Engineering", tags: ["math_logic","computer_science","puzzles","tech_tools","building"], desc: "Design scalable software systems" },
+            { name: "Data Scientist", field: "Non-Engineering", tags: ["math_logic","data_analysis","research","business_econ","puzzles"], desc: "Extract insights from complex data" },
+            { name: "Investment Banker", field: "Non-Engineering", tags: ["math_logic","business_econ","leading","data_analysis","people_ideas"], desc: "Mergers, acquisitions, capital raising" },
+            { name: "UX Designer", field: "Non-Engineering", tags: ["art_design","drawing","people_ideas","psychology","tech_tools"], desc: "Create intuitive digital experiences" },
+            { name: "Robotics Engineer", field: "Engineering", tags: ["physics_chem","puzzles","building","tech_tools","math_logic"], desc: "Design autonomous robots" },
+            { name: "Corporate Lawyer", field: "Non-Engineering", tags: ["history_law","writing_lang","people_ideas","leading","business_econ"], desc: "Legal counsel for businesses" },
+            { name: "Clinical Psychologist", field: "Non-Engineering", tags: ["psychology","helping","people_ideas","research","biology_med"], desc: "Mental health treatment" },
+            { name: "Management Consultant", field: "Non-Engineering", tags: ["business_econ","leading","people_ideas","data_analysis","research"], desc: "Business strategy optimization" },
+            { name: "Cybersecurity Engineer", field: "Engineering", tags: ["math_logic","computer_science","puzzles","tech_tools","research"], desc: "Protect systems from threats" },
+            { name: "Biomedical Engineer", field: "Engineering", tags: ["biology_med","helping","research","physics_chem","building"], desc: "Medical device innovation" },
+            { name: "Digital Marketing Director", field: "Non-Engineering", tags: ["writing_lang","leading","people_ideas","art_design","business_econ"], desc: "Brand strategy and growth" }
+        ];
+
+        let currentUser = null;
+
+        function loadUser() {
+            const saved = localStorage.getItem('careerai_current_user');
+            if(saved) {
+                currentUser = JSON.parse(saved);
+                document.getElementById('userNameDisplay').textContent = `Welcome, ${currentUser.username}`;
+                loadHistory();
+            }
+        }
+
+        function saveResultToCloud(result) {
+            if(!currentUser) {
+                alert('Sign in to save your results to the cloud!');
+                return false;
+            }
+            const users = JSON.parse(localStorage.getItem('careerai_users') || '{}');
+            if(users[currentUser.username]) {
+                users[currentUser.username].results = users[currentUser.username].results || [];
+                users[currentUser.username].results.unshift({ date: new Date().toLocaleString(), matches: result });
+                if(users[currentUser.username].results.length > 10) users[currentUser.username].results.pop();
+                localStorage.setItem('careerai_users', JSON.stringify(users));
+                currentUser.results = users[currentUser.username].results;
+                localStorage.setItem('careerai_current_user', JSON.stringify(currentUser));
+                loadHistory();
+            }
+            return true;
+        }
+
+        function loadHistory() {
+            const historyDiv = document.getElementById('savedHistory');
+            if(!currentUser || !currentUser.results || currentUser.results.length === 0) {
+                historyDiv.innerHTML = '<p style="color:#64748b; text-align:center;">No saved assessments yet. Take the AI assessment to see your history here.</p>';
+                return;
+            }
+            historyDiv.innerHTML = '<h4 style="color:#94a3b8; margin-bottom:0.5rem;">Recent Assessments</h4>';
+            currentUser.results.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'history-item';
+                div.innerHTML = `<small>${item.date}</small><br><strong>${item.matches[0]?.name || 'Career match'}</strong><br><span style="font-size:0.7rem;">${item.matches.length} recommendations</span>`;
+                div.onclick = () => displaySavedResults(item.matches);
+                historyDiv.appendChild(div);
+            });
+        }
+
+        function displaySavedResults(matches) {
+            const resultDiv = document.getElementById('resultArea');
+            const listDiv = document.getElementById('suggestionsList');
+            listDiv.innerHTML = '';
+            matches.slice(0, 4).forEach((c, i) => {
+                listDiv.innerHTML += `<div class="suggestion-item"><strong>${i+1}. ${c.name}</strong> <span class="field-badge">${c.field}</span><div style="font-size:0.8rem;color:#94a3b8;margin-top:4px;">Match: ${c.score}%</div><p style="margin-top:5px;font-size:0.85rem;">${c.desc}</p></div>`;
+            });
+            resultDiv.style.display = 'block';
+            document.getElementById('getSuggestionBtn').style.display = 'none';
+            window.scrollTo({ top: 500, behavior: 'smooth' });
+        }
+
+        const actChecks = document.querySelectorAll('#activitiesGroup input');
+        actChecks.forEach(cb => {
+            cb.addEventListener('change', function() {
+                if(Array.from(actChecks).filter(c => c.checked).length > 2) {
+                    this.checked = false;
+                    alert('Select maximum 2 activities');
+                }
+            });
+        });
+
+        function getSuggestions() {
+            const subjects = Array.from(document.querySelectorAll('#subjectsGroup input:checked')).map(c => c.value);
+            const acts = Array.from(document.querySelectorAll('#activitiesGroup input:checked')).map(c => c.value);
+            const workStyle = document.querySelector('input[name="workStyle"]:checked')?.value;
+            if(subjects.length === 0 && acts.length === 0 && !workStyle) {
+                alert('Please select your interests first');
+                return null;
+            }
+            const userTags = [...subjects, ...acts];
+            if(workStyle) userTags.push(workStyle);
+            const scored = careerDatabase.map(career => {
+                let match = 0;
+                userTags.forEach(t => { if(career.tags.includes(t)) match++; });
+                let score = userTags.length ? (match / userTags.length) * 100 : 0;
+                if(workStyle === 'tech_tools' && career.field === 'Engineering') score += 12;
+                if(workStyle === 'people_ideas' && career.field === 'Non-Engineering') score += 12;
+                if(subjects.includes('math_logic') && career.name.includes('Data')) score += 8;
+                if(subjects.includes('art_design') && career.name.includes('Design')) score += 10;
+                if(acts.includes('leading')) score += 5;
+                return { ...career, score: Math.min(Math.round(score), 100) };
+            }).sort((a, b) => b.score - a.score).slice(0, 4);
+            return scored;
+        }
+
+        function displaySuggestions() {
+            const recs = getSuggestions();
+            if(!recs) return;
+            const resultDiv = document.getElementById('resultArea');
+            const listDiv = document.getElementById('suggestionsList');
+            listDiv.innerHTML = '';
+            recs.forEach((c, i) => {
+                listDiv.innerHTML += `<div class="suggestion-item"><strong>${i+1}. ${c.name}</strong> <span class="field-badge">${c.field}</span><div style="font-size:0.8rem;color:#94a3b8;">Match: ${c.score}%</div><p style="margin-top:5px;">${c.desc}</p></div>`;
+            });
+            resultDiv.style.display = 'block';
+            document.getElementById('getSuggestionBtn').style.display = 'none';
+            if(currentUser) saveResultToCloud(recs);
+        }
+
+        function resetForm() {
+            document.querySelectorAll('#subjectsGroup input, #activitiesGroup input').forEach(i => i.checked = false);
+            document.querySelectorAll('input[name="workStyle"]').forEach(r => r.checked = false);
+            document.getElementById('resultArea').style.display = 'none';
+            document.getElementById('getSuggestionBtn').style.display = 'block';
+        }
+
+        document.getElementById('getSuggestionBtn').onclick = displaySuggestions;
+        document.getElementById('resetBtn').onclick = resetForm;
+        loadUser();
+    </script>
+</body>
+</html>

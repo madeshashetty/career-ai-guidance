@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI | Professional Careers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: url('https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=1600') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            color: #f1f5f9;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.7);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #a78bfa;
+            color: #0f172a;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            padding: 0.4rem 1rem;
+            border-radius: 0.5rem;
+            color: #f87171;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #a78bfa, #c084fc);
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .hero {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #a78bfa, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            border-left: 4px solid #a78bfa;
+            padding-left: 1rem;
+        }
+
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .dept-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: all 0.2s;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-4px);
+            border-color: #a78bfa;
+        }
+
+        .dept-card h3 {
+            font-size: 1.4rem;
+            color: #c084fc;
+            margin-bottom: 0.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.2);
+            padding: 0.2rem 0.7rem;
+            border-radius: 1rem;
+            font-size: 0.7rem;
+            margin: 0.5rem 0.25rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 1rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; text-align: center; }
+            .hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="navbar">
+            <div class="logo">CareerAI</div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="engineering.html" class="nav-link">Engineering</a>
+                <a href="non-engineering.html" class="nav-link active">Professionals</a>
+                <a href="ai-suggestion.html" class="nav-link">AI Advisor</a>
+            </div>
+            <div class="user-info">
+                <span class="user-name" id="userNameDisplay"></span>
+                <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()">Exit</button>
+                <button class="btn-primary" id="loginBtn" onclick="location.href='index.html'">Sign In</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="hero">
+                <h1>Professional & Leadership Careers</h1>
+                <p>Shape industries with expertise in business, healthcare, law, and creative fields</p>
+            </div>
+
+            <div class="section-title">Business & Finance</div>
+            <div class="dept-grid">
+                <div class="dept-card"><h3>Investment Banking</h3><div><span class="tag">M&A</span><span class="tag">Capital Markets</span><span class="tag">Valuation</span></div><p><strong>Roles:</strong> Investment Banker, M&A Analyst, Private Equity Associate</p></div>
+                <div class="dept-card"><h3>Management Consulting</h3><div><span class="tag">Strategy</span><span class="tag">Operations</span><span class="tag">Digital Transformation</span></div><p><strong>Roles:</strong> Strategy Consultant, Operations Manager, Business Analyst</p></div>
+                <div class="dept-card"><h3>Data Science & Analytics</h3><div><span class="tag">Machine Learning</span><span class="tag">Statistics</span><span class="tag">Visualization</span></div><p><strong>Roles:</strong> Data Scientist, BI Analyst, Analytics Manager</p></div>
+                <div class="dept-card"><h3>Financial Planning & Analysis</h3><div><span class="tag">Budgeting</span><span class="tag">Forecasting</span><span class="tag">Risk</span></div><p><strong>Roles:</strong> FP&A Manager, Risk Analyst, Treasurer</p></div>
+            </div>
+
+            <div class="section-title">Marketing & Creative</div>
+            <div class="dept-grid">
+                <div class="dept-card"><h3>Digital Marketing</h3><div><span class="tag">SEO/SEM</span><span class="tag">Content</span><span class="tag">Social Media</span></div><p><strong>Roles:</strong> Digital Strategist, SEO Manager, Content Director</p></div>
+                <div class="dept-card"><h3>Product Design</h3><div><span class="tag">User Research</span><span class="tag">Wireframing</span><span class="tag">Prototyping</span></div><p><strong>Roles:</strong> UX Designer, Product Designer, Design Lead</p></div>
+                <div class="dept-card"><h3>Brand Management</h3><div><span class="tag">Strategy</span><span class="tag">Positioning</span><span class="tag">Campaigns</span></div><p><strong>Roles:</strong> Brand Manager, Marketing Director, Creative Lead</p></div>
+            </div>
+
+            <div class="section-title">Healthcare & Life Sciences</div>
+            <div class="dept-grid">
+                <div class="dept-card"><h3>Healthcare Administration</h3><div><span class="tag">Operations</span><span class="tag">Policy</span><span class="tag">Patient Care</span></div><p><strong>Roles:</strong> Hospital Administrator, Clinical Manager, Public Health Director</p></div>
+                <div class="dept-card"><h3>Clinical Psychology</h3><div><span class="tag">Therapy</span><span class="tag">Assessment</span><span class="tag">Research</span></div><p><strong>Roles:</strong> Clinical Psychologist, Counselor, Behavioral Therapist</p></div>
+                <div class="dept-card"><h3>Pharmaceutical & Biotech</h3><div><span class="tag">R&D</span><span class="tag">Regulatory</span><span class="tag">Clinical Trials</span></div><p><strong>Roles:</strong> Clinical Research Associate, Regulatory Affairs Manager</p></div>
+            </div>
+
+            <div class="section-title">Law & Public Sector</div>
+            <div class="dept-grid">
+                <div class="dept-card"><h3>Corporate Law</h3><div><span class="tag">Contracts</span><span class="tag">Compliance</span><span class="tag">M&A</span></div><p><strong>Roles:</strong> Corporate Lawyer, Legal Counsel, Compliance Officer</p></div>
+                <div class="dept-card"><h3>Public Policy</h3><div><span class="tag">Government</span><span class="tag">Advocacy</span><span class="tag">Legislation</span></div><p><strong>Roles:</strong> Policy Advisor, Legislative Analyst, Government Relations Director</p></div>
+            </div>
+
+            <div class="section-title">Human Resources & Talent</div>
+            <div class="dept-grid">
+                <div class="dept-card"><h3>Talent Acquisition</h3><div><span class="tag">Recruiting</span><span class="tag">Sourcing</span><span class="tag">Employer Branding</span></div><p><strong>Roles:</strong> Recruiter, Talent Partner, Sourcing Specialist</p></div>
+                <div class="dept-card"><h3>Learning & Development</h3><div><span class="tag">Training</span><span class="tag">Coaching</span><span class="tag">Org Development</span></div><p><strong>Roles:</strong> L&D Manager, Corporate Trainer, Instructional Designer</p></div>
+            </div>
+            <div class="footer">CareerAI — Professional Excellence | 15+ Departments | 300+ Career Pathways</div>
+        </div>
+    </div>
+    <script>
+        let currentUser = localStorage.getItem('careerai_current_user');
+        if(currentUser){
+            let u = JSON.parse(currentUser);
+            document.getElementById('userNameDisplay').textContent = `Hello, ${u.username}`;
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'inline-block';
+        }
+        function logout(){ localStorage.removeItem('careerai_current_user'); location.href='index.html'; }
+    </script>
+</body>
+</html>
